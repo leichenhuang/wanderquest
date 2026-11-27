@@ -669,6 +669,13 @@ details.more summary{cursor:pointer;font-weight:700;color:#18456b;padding:6px 0}
 .sc-today .a-lights rect{animation:abTwinkle 1.4s ease-in-out infinite alternate}.sc-today .a-star{animation:abTwinkle 2s ease-in-out infinite alternate}
 @keyframes abTwinkle{from{opacity:.3}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.ab-scene svg *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
+.gate-field{display:flex;gap:6px;justify-content:center;align-items:center;margin:10px auto;max-width:360px}
+.gate-field input{margin:0;flex:1 1 auto;min-width:0}
+.gate-eye{flex:0 0 auto;font-size:13px;padding:10px;border-radius:10px;white-space:nowrap}
+.gate-eye[aria-pressed="true"]{background:#f6e3b4}
+.gate-card input{color:#213a31;background:#fff;caret-color:#c4553a}
+.gate-card input::placeholder{color:#9aa79f}
+.gate-eye{color:#213a31;background:#fbf3dc;border:2px solid #d9c79f}
 
 </style>
 </head>
@@ -2376,7 +2383,8 @@ function gateScreen(){
     <div class="gate-lock">🔒</div>
     <h2 style="color:#fbe9b6;margin:.2em 0">請輸入通關密碼<br><small>Enter the passcode</small></h2>
     <p class="small" style="opacity:.85">目前為不公開測試，密碼請向活動人員索取。<br>This is a private test. Ask the team for the passcode.</p>
-    <input id="gate-pw" type="password" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="密碼 Passcode" placeholder="密碼 / Passcode">
+    <div class="gate-field"><input id="gate-pw" type="password" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="密碼 Passcode" placeholder="密碼 / Passcode">
+      <button type="button" class="gate-eye" id="gate-eye" aria-label="顯示密碼 Show passcode" aria-pressed="false">👁️ <span>顯示 Show</span></button></div>
     ${GATE_ERR ? `<div class="feedback bad" id="gate-err" role="alert">密碼不對，再試一次。<br>Wrong passcode — try again.</div>` : ""}
     <div class="ob-actions" style="justify-content:center"><button type="submit" class="btn-gold" id="btn-gate">開始探險 · Start →</button></div>
   </form></div>`;
@@ -2388,6 +2396,11 @@ function gateTry(){
   render();
 }
 document.addEventListener("submit", ev => { if (ev.target && ev.target.id === "gate-form") { ev.preventDefault(); gateTry(); } });
+/* show / hide what was typed (the field keeps its value; works with mouse, touch and keyboard) */
+document.addEventListener("click", ev => { const b = ev.target.closest && ev.target.closest("#gate-eye"); if (!b) return;
+  const f = document.getElementById("gate-pw"); if (!f) return; const show = f.type === "password";
+  f.type = show ? "text" : "password"; b.setAttribute("aria-pressed", String(show));
+  b.querySelector("span").textContent = show ? "隱藏 Hide" : "顯示 Show"; b.setAttribute("aria-label", show ? "隱藏密碼 Hide passcode" : "顯示密碼 Show passcode"); f.focus(); });
 
 function render(){
   document.documentElement.lang = lang() === "en" ? "en" : "zh-Hant";
