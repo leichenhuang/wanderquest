@@ -780,6 +780,7 @@ button{transition:transform .14s cubic-bezier(.3,1.6,.5,1),box-shadow .14s,backg
 @media (prefers-reduced-motion:reduce){.stamp-tool{display:none}#dq-banner.show .dq-stamp{animation:none}}
 /* dev button: small and out of the way on phones */
 #dev-fab{left:auto;right:8px;bottom:auto;top:50%;padding:6px 8px;font-size:12px;opacity:.75;border-radius:10px 0 0 10px;right:0;border-right:0}
+#dev-skip{position:fixed;right:0;top:calc(50% + 40px);z-index:9997;background:#ffd36b;color:#2b2b2b;border:2px solid #2b2b2b;border-right:0;border-radius:10px 0 0 10px;padding:6px 8px;font-size:12px;font-weight:800;box-shadow:0 4px 12px rgba(0,0,0,.35)}
 
 </style>
 </head>
@@ -3937,6 +3938,36 @@ ACT.devScreen = k => { M = null;
   if (k === "passport") openModal("menu"); if (k === "about") ACT.aboutOpen(); };
 ACT.devExit = () => { DEV.off(); M = null; try { history.replaceState(null, "", location.pathname + location.search.replace(/[?&]dev\b/, "")); } catch(e){} render(); };
 
+/* developer shortcut: skip the language picker, opening and enrolment ritual, straight to the map.
+   Shown as a second tab while not on the map/game screens; on a computer the  S  key does the same. */
+function devSkipIntro(){
+  if (!DEV.on) return;
+  if (!S.lang) S.lang = "zh";
+  setLangChosen(); setSession();
+  S.name = S.name || "開發者"; S.registered = true; S.registeredAt = S.registeredAt || Date.now();
+  S.opDone = true; S.opReplay = false; S.ritDone = true; S.histRead = true; S.flags.tutorial = true;
+  S.seeker = S.seeker || "light"; S.route = S.route || "A"; S.signed = true; S.ritStep = "card";
+  S.t0 = S.t0 || Date.now(); S.screen = "game"; S.scene = "map";
+  try { opClear(); SND.stop(); } catch(e){}
+  M = null; save(); logEv("dev_skip_intro"); render(); window.scrollTo(0, 0);
+}
+ACT.devSkip = () => devSkipIntro();
+const _devFab0 = devFab;
+devFab = function(){
+  _devFab0();
+  let k = document.getElementById("dev-skip");
+  const show = DEV.on && (S.screen !== "game" || !langChosen() || (S.registered && !sessionOK()));
+  if (!show) { if (k) k.remove(); return; }
+  if (!k) { k = document.createElement("button"); k.id = "dev-skip"; k.dataset.act = "devSkip"; k.textContent = "⏭ 跳過開頭"; document.body.appendChild(k); }
+};
+document.addEventListener("keydown", ev => {
+  if (!DEV.on || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+  const tag = (ev.target && ev.target.tagName) || ""; if (/INPUT|TEXTAREA|SELECT/.test(tag)) return;
+  if (ev.key === "s" || ev.key === "S") { ev.preventDefault(); devSkipIntro(); }
+});
+/* adding #dev to the address of an already-open page only changes the hash; turn developer mode on right away */
+window.addEventListener("hashchange", () => { if (/[#?&]dev\b/.test(location.href) && !DEV.on) { try { sessionStorage.setItem("wq-dev", "1"); } catch(e){} location.reload(); } });
+
 /* ===================== v4 opening: hook → Amo & Uncle Cha → enrolment ritual =====================
    Inserted into game.js at build time (shares S, ACT, render, L, esc …).
    Replaces the old sign-up page, the 8-line history dialog and the tutorial. */
@@ -4122,6 +4153,8 @@ function opNameSheet(){
     <p class="bill-err hidden" id="op-name-err" role="alert">${esc(OT("nameErr"))}</p>
     <button class="btn-gold" data-act="opName" id="op-name-go">${esc(OT("nameGo"))} ✍️</button></div>`;
   const inp = document.getElementById("op-name");
+  // developer mode: no typing — the name is filled in as 「開發者」 and handed over automatically
+  if (typeof DEV !== "undefined" && DEV.on) { inp.value = S.name || "開發者"; setTimeout(() => { if (document.getElementById("op-name")) ACT.opName(); }, 500); return; }
   setTimeout(() => { try { inp.focus(); } catch(e){} }, 50);
   inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); ACT.opName(); } });
 }
