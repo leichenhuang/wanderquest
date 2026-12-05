@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="WANDERQUEST — a bilingual (繁中 / English) story puzzle game set in Maokong, Taipei. v4.0.0-beta11.">
+<meta name="description" content="WANDERQUEST — a bilingual (繁中 / English) story puzzle game set in Maokong, Taipei. v4.0.0-beta12.">
 <meta name="theme-color" content="#16392f">
 <title>WANDERQUEST · 貓空茶路</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1272,6 +1272,16 @@ h1,h2,h3,.si-title,.vn-name{font-weight:700;letter-spacing:.05em}
 .cal b{flex:1;display:grid;place-items:center;font:800 15px/1 system-ui,-apple-system,sans-serif;color:#3b2614}
 .cal-row{display:inline-flex!important;align-items:center;justify-content:center;gap:4px}.cal-unit{font-weight:800;font-size:16px;color:#3b2614}
 
+/* beta12: photo task */
+.ph-task{font-size:16px;font-weight:700;text-align:center;margin:4px 0 12px;line-height:1.7}
+.ph-idea{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff8e6;border:1.5px dashed #e2b75a;border-radius:14px;padding:10px 12px;margin:0 0 14px;text-align:center}
+.ph-idea b{font-size:17px;color:#7a4a12}
+.ph-dice{font-size:13px;padding:6px 14px;border-radius:999px;min-height:auto}
+.ph-pick{display:flex;justify-content:center;align-items:center;width:100%;padding:14px;font-size:17px;border-radius:14px;cursor:pointer}
+.ph-prev img{display:block;width:100%;max-height:50vh;object-fit:contain;margin:12px 0;border-radius:12px;background:#000}
+.ph-agree{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.5;margin:6px 0 4px}
+.ph-agree input{width:20px;height:20px;flex:0 0 auto;margin-top:2px}
+
 </style>
 </head>
 <body>
@@ -1284,7 +1294,7 @@ h1,h2,h3,.si-title,.vn-name{font-weight:700;letter-spacing:.05em}
 </div><noscript><p style="padding:20px">WANDERQUEST needs JavaScript. / 本遊戲需要啟用 JavaScript。</p></noscript></div>
 <div id="modal"></div>
 <div id="toast" role="status" aria-live="polite"></div>
-<!-- v4.0.0-beta11 · page + img/ folder · no external requests except the Google Form link -->
+<!-- v4.0.0-beta12 · page + img/ folder · no external requests except the Google Form link -->
 <script>
 /* hanzi-writer 3.7.2 (MIT, github.com/chanind/hanzi-writer) */
 /**
@@ -1312,7 +1322,7 @@ if (!/^data:/.test(IMG.station)) window.addEventListener('load', () => setTimeou
 /* WANDERQUEST v3.0 — all player-facing text, in both languages.
    Rule: every key exists in BOTH zh and en. tests/check_i18n.js enforces this. */
 const FEEDBACK_URL = "https://docs.google.com/forms/d/e/1FAIpQLSf5dCTCsEz6x8AaLq9NlYHxR8DTBQU8JEJxZrZIe1ujxjjjUw/viewform";
-const VERSION = "v4.0.0-beta11";
+const VERSION = "v4.0.0-beta12";
 /* ===== 後台（Google 試算表）=====
    把 Apps Script 部署後得到的網址貼在下面引號裡（以 https://script.google.com/macros/s/ 開頭、/exec 結尾）。
    留空 = 不上傳任何資料。 Paste the Apps Script web-app URL here; leave empty to disable uploads. */
@@ -1957,7 +1967,7 @@ const STN = {
   chapter:{zh:"第 11 站 · 焙火口訣", en:"Stop 11 · The night-fire rhyme"},
   lead:{zh:"正殿門口掛著匾額和對聯。看夜景的年輕人說，他阿公把焙茶口訣，跟對聯一起記在心裡。", en:"The main hall has a name plaque and couplets. The night-view fan says his grandpa kept the roasting rhyme in his head alongside them."},
   npc:{zh:"對、對聯是一副兩句……右邊那句先讀喔。", en:"A c-couplet comes in two lines… you read the right-hand one first."},
-  hots:[{id:"view",x:46,y:30,ico:"🏮",mech:true,zh:"正殿",en:"Main hall"},{id:"basin",x:86,y:62,ico:"🏙️",doc:"basin",zh:"臺北盆地",en:"Taipei Basin"},{id:"couplet",x:18,y:84,ico:"📜",doc:"couplet",zh:"匾額與對聯",en:"Plaques & couplets"}],
+  hots:[{id:"view",x:46,y:30,ico:"🏮",mech:true,zh:"正殿",en:"Main hall"},{id:"basin",x:86,y:62,ico:"🏙️",doc:"basin",zh:"臺北盆地",en:"Taipei Basin"},{id:"couplet",x:18,y:84,ico:"📜",doc:"couplet",zh:"匾額與對聯",en:"Plaques & couplets"},{id:"photo",x:72,y:86,ico:"📷",photo:true,zh:"和 101 合照",en:"Photo with 101"}],
   obj:{zh:"讀出正殿對聯的第一個字。", en:"Write the temple’s name, stroke by stroke."},
   title:{zh:"對聯：右邊那句的第一個字", en:"Write the temple’s name"},
   intro:{zh:"正殿門口兩邊的柱子上，有一副對聯。對聯要先讀右邊那一句（上聯）。到正殿門口看看：右邊那一句的第一個字是什麼？", en:"This temple is Zhāngshān Sì — “Camphor Mountain Temple”, three characters. Trace each one stroke by stroke: follow the grey guide, starting where a stroke begins."},
@@ -2179,7 +2189,7 @@ const UI2 = {
   histTitle:"在冒險開始之前……", histNext:"下一句 →", histBack:"← 上一句", histGo:"我看完了，開始冒險 →", histRead:"請讀完阿莫的介紹再進入遊戲",
   placeEnter:"進入 →", placeLocked:"完成「{prev}」後開放", placeDone:"已完成 ✓", placeRoute:"{route}",
   routeAName:"樟樹步道", routeBName:"樟樹步道", routeShared:"集合點",
-  srStay:"先留在這一站", fireStage:"第 {n} / 2 階段", fireStage2:"第一階段完成！現在要封窯悶燒：穩火區變窄了，還會有山風灌進來，火會突然變小。", fireGust:"💨 山風吹進來了！", brewOk:"泡好了！茶香都出來了。打開兌換券，到櫃台換一杯吧。", rdShowBig:"📱 請把這個畫面給店家看", vidSkip:"跳過 ⏭", vidPlay:"▶ 播放", speak:"🔊 唸給我聽", speakStop:"⏹ 停止", objReadFirst:"先點「{name}」認識這裡，再開始任務。", siGoal:"這一站的任務", siReward:"完成後得到：", siGo:"出發！", siTap:"點一下，看完整句", siReplay:"🎬 任務說明",
+  srStay:"先留在這一站", phTitle:"📷 合照任務（可略過）", phTask:"站到觀景平台，和遠方的台北 101 拍一張合照！越有創意越好，借位、搞笑、比誰的姿勢最怪都可以。", phIdeaH:"🎲 沒靈感？試試這個：", phIdeaBtn:"換一個點子", phIdeas:["用兩根手指把 101 捏起來","把 101 當成珍珠奶茶的吸管","讓 101 站在你的手掌上","全隊一起比 101 的高度，排成一座塔","假裝 101 是你頭上長出來的角","用茶杯或水壺「裝」住 101","跟 101 比腕力","全隊一起擺出「101 好高喔」的驚訝臉"], phPick:"📷 拍照／選照片", phAgree:"我同意這張照片上傳給 WANDERQUEST 團隊，只用於本次活動紀錄。", phSend:"上傳", phSending:"上傳中……", phDone:"上傳好了，謝謝你！", phQueued:"現在訊號不好，照片先存在手機裡，有網路時會自動補傳。", phDev:"開發者模式不會上傳照片（避免測試資料混進活動資料）。", phOff:"後台尚未設定，照片無法上傳。", phAgain:"再拍一張", phNeedAgree:"請先勾選同意。", fireStage:"第 {n} / 2 階段", fireStage2:"第一階段完成！現在要封窯悶燒：穩火區變窄了，還會有山風灌進來，火會突然變小。", fireGust:"💨 山風吹進來了！", brewOk:"泡好了！茶香都出來了。打開兌換券，到櫃台換一杯吧。", rdShowBig:"📱 請把這個畫面給店家看", vidSkip:"跳過 ⏭", vidPlay:"▶ 播放", speak:"🔊 唸給我聽", speakStop:"⏹ 停止", objReadFirst:"先點「{name}」認識這裡，再開始任務。", siGoal:"這一站的任務", siReward:"完成後得到：", siGo:"出發！", siTap:"點一下，看完整句", siReplay:"🎬 任務說明",
   stnDone:"這一站完成了！茶盤上多了「{item}」。", stnBackMap:"回到地圖 →", stnGoNext:"前往下一站：{name} →", stnNext:"下一站：{name}",
   stnCheck:"✔ 檢查", stnReset:"↺ 重來", stnContinue:"繼續",
   spotLeft:"師父當年的速寫（虛構）", spotRight:"今天的風景：點出 5 個改變", spotFound:"已找到 {n} / 5", spotMiss:"這裡好像跟以前一樣。再比對一下左邊的速寫。",
@@ -2208,7 +2218,7 @@ const UI2 = {
   histTitle:"Before the adventure begins…", histNext:"Next →", histBack:"← Back", histGo:"I’ve read it — start the adventure →", histRead:"Please read Amo’s introduction before entering the game",
   placeEnter:"Enter →", placeLocked:"Opens after “{prev}”", placeDone:"Completed ✓", placeRoute:"{route}",
   routeAName:"Camphor Tree Trail", routeBName:"Camphor Tree Trail", routeShared:"Meeting point",
-  srStay:"Stay here for now", fireStage:"Stage {n} of 2", fireStage2:"Stage 1 done! Now the kiln is sealed to smoulder: the steady zone is narrower, and mountain gusts will suddenly cool the fire.", fireGust:"💨 A gust of mountain wind!", brewOk:"Brewed! Smell that? Now open your voucher and get a cup at the counter.", rdShowBig:"📱 Show this screen to the shop", vidSkip:"Skip ⏭", vidPlay:"▶ Play", speak:"🔊 Read it to me", speakStop:"⏹ Stop", objReadFirst:"First tap “{name}” to learn about this place, then start the task.", siGoal:"Your task here", siReward:"You’ll earn: ", siGo:"Let’s go!", siTap:"Tap to see the whole line", siReplay:"🎬 Briefing",
+  srStay:"Stay here for now", phTitle:"📷 Photo task (optional)", phTask:"Head to the viewpoint and take a photo with Taipei 101 in the distance! The sillier the better: play with perspective, pull a funny face, or see who strikes the strangest pose.", phIdeaH:"🎲 Stuck? Try this:", phIdeaBtn:"Another idea", phIdeas:["Pinch 101 between two fingers","Make 101 the straw in your bubble tea","Hold 101 up on your palm","Stack your team into a tower as tall as 101","Pretend 101 is a horn growing out of your head","Catch 101 inside your teacup or bottle","Arm-wrestle 101","Everyone does a “wow, 101 is SO tall” face"], phPick:"📷 Take / choose a photo", phAgree:"I agree to send this photo to the WANDERQUEST team, for this event’s records only.", phSend:"Upload", phSending:"Uploading…", phDone:"Uploaded — thank you!", phQueued:"The signal is weak — the photo is saved on your phone and will upload automatically when you’re back online.", phDev:"Developer mode never uploads photos (so test data stays out of the event records).", phOff:"The collector isn’t set up, so photos can’t be uploaded.", phAgain:"Take another", phNeedAgree:"Please tick the agreement first.", fireStage:"Stage {n} of 2", fireStage2:"Stage 1 done! Now the kiln is sealed to smoulder: the steady zone is narrower, and mountain gusts will suddenly cool the fire.", fireGust:"💨 A gust of mountain wind!", brewOk:"Brewed! Smell that? Now open your voucher and get a cup at the counter.", rdShowBig:"📱 Show this screen to the shop", vidSkip:"Skip ⏭", vidPlay:"▶ Play", speak:"🔊 Read it to me", speakStop:"⏹ Stop", objReadFirst:"First tap “{name}” to learn about this place, then start the task.", siGoal:"Your task here", siReward:"You’ll earn: ", siGo:"Let’s go!", siTap:"Tap to see the whole line", siReplay:"🎬 Briefing",
   stnDone:"Stop complete! “{item}” is now on your tea tray.", stnBackMap:"Back to the map →", stnGoNext:"On to the next stop: {name} →", stnNext:"Next stop: {name}",
   stnCheck:"✔ Check", stnReset:"↺ Reset", stnContinue:"Continue",
   spotLeft:"The master’s old sketch (fiction)", spotRight:"Today’s view: tap the 5 changes", spotFound:"Found {n} / 5", spotMiss:"That spot looks the same as before. Compare with the sketch on the left.",
@@ -3888,7 +3898,7 @@ function genericSceneView(id){
   const s = STN[id], done = placeDone(id), showSign = lang() === "en";
   const nxt = nextTarget();
   // beta5: spots appear one at a time — history first, the puzzle last; a spot shows up only after the one before it was opened
-  const seq = [...s.hots.filter(h => h.doc), ...s.hots.filter(h => h.mech)];
+  const seq = [...s.hots.filter(h => h.doc), ...s.hots.filter(h => h.mech || h.photo)];   // the optional photo task appears together with the puzzle
   const shown = new Set(); for (const h of seq) { shown.add(h.id); if (!done && !S.seen.includes(id+":"+h.id)) break; }
   const hots = seq.filter(h => shown.has(h.id)).map(h => {
     const seen = S.seen.includes(id+":"+h.id), isN = nxt === "hot-"+h.id;
@@ -3911,6 +3921,7 @@ ${after}`;   /* v4.0: the task line is already in the objective bar — no repea
 function genericHot(id, hid){
   const s = STN[id], h = s.hots.find(x => x.id === hid); if (!h) return;
   markSeen(id+":"+hid);
+  if (h.photo) return openModal("photo", {id});
   if (h.mech) return openModal("mech", {id});
   if (h.doc) return openModal("info", {title:h, docs:[h.doc]});
 }
@@ -4238,6 +4249,52 @@ MECH.ask = {
 };
 ACT.askPick = a => { const [id,i] = a.split(":"); if (placeDone(id)) return; st(id).pick = +i; M.fb = null; save(); renderModal(); };
 ACT.askCheck = id => { const D = MECHDATA[id].ask; if (st(id).pick === D.ans) return mechSolved(id); mechFail(id, () => L(D.wrong)); };
+
+/* beta12: optional photo task — camera or gallery, shrunk on the phone, sent to the Apps Script collector (saved to a Drive folder);
+   if the upload cannot go out (no signal) it waits in a queue and is retried automatically */
+let PH = null;   // {data, w, h} of the picture being prepared
+function phShrink(file){ return new Promise((ok, bad) => { const url = URL.createObjectURL(file), im = new Image();
+  im.onload = () => { const m = 1280, r = Math.min(1, m / Math.max(im.width, im.height)), c = document.createElement("canvas");
+    c.width = Math.round(im.width * r); c.height = Math.round(im.height * r); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(url); ok(c.toDataURL("image/jpeg", .72)); };
+  im.onerror = e => { URL.revokeObjectURL(url); bad(e); }; im.src = url; }); }
+function phQueue(){ try { return JSON.parse(localStorage.getItem("wq-photo-q") || "[]"); } catch(e){ return []; } }
+function phSave(q){ try { localStorage.setItem("wq-photo-q", JSON.stringify(q.slice(-3))); return true; } catch(e){ return false; } }
+let PH_SENDING = false;
+async function phFlush(){ if (PH_SENDING || !SHEET_ENDPOINT) return; const q = phQueue(); if (!q.length) return; PH_SENDING = true;
+  try { while (q.length) { await fetch(SHEET_ENDPOINT, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(q[0])}); q.shift(); phSave(q); } }
+  catch(e){} finally { PH_SENDING = false; } }
+window.addEventListener("online", () => setTimeout(phFlush, 800)); setTimeout(phFlush, 4000);
+let PH_IDEA = Math.floor(Math.random() * 100);
+ACT.phIdea = () => { PH_IDEA++; renderModal(); };
+MODALS.photo = function(a){
+  const id = a.id, sent = (S.photos || {})[id];
+  const blocked = (typeof DEV !== "undefined" && DEV.on) ? t2("phDev") : !SHEET_ENDPOINT ? t2("phOff") : "";
+  const ideas = UI2[lang()].phIdeas, idea = Array.isArray(ideas) ? ideas[(PH_IDEA % ideas.length + ideas.length) % ideas.length] : "";
+  const b = `<p class="ph-task">${esc(t2("phTask"))}</p>
+    ${idea ? `<div class="ph-idea"><span class="small muted">${esc(t2("phIdeaH"))}</span><b id="ph-idea">${esc(idea)}</b><button class="ph-dice" data-act="phIdea" id="btn-ph-idea">${esc(t2("phIdeaBtn"))}</button></div>` : ""}
+    ${sent ? `<div class="feedback ok">✅ ${esc(t2("phDone"))}</div>` : ""}
+    <label class="btn-gold ph-pick" for="ph-file">${esc(sent ? t2("phAgain") : t2("phPick"))}</label>
+    <input type="file" accept="image/*" capture="environment" id="ph-file" class="sr-only" data-ph="${id}">
+    <div class="ph-prev" id="ph-prev">${PH ? `<img src="${PH}" alt="">` : ""}</div>
+    ${PH ? `<label class="ph-agree"><input type="checkbox" id="ph-ok"> ${esc(t2("phAgree"))}</label>
+      <div class="actions" style="justify-content:center"><button class="btn-primary" data-act="phSend" data-arg="${id}" id="btn-ph-send" ${blocked ? "disabled" : ""}>${esc(t2("phSend"))}</button></div>` : ""}
+    ${blocked ? `<p class="small muted">${esc(blocked)}</p>` : ""}${M && M.fb ? fbHTML() : ""}`;
+  return sheet(t2("phTitle"), b);
+};
+document.addEventListener("change", async ev => { const f = ev.target; if (!f || f.id !== "ph-file" || !f.files || !f.files[0]) return;
+  try { PH = await phShrink(f.files[0]); M.fb = null; renderModal(); } catch(e){ toast("⚠️ " + e.message); } });
+ACT.phSend = async id => {
+  if (!PH) return; if (!document.getElementById("ph-ok")?.checked) { setFb("bad", () => t2("phNeedAgree")); return renderModal(); }
+  if ((typeof DEV !== "undefined" && DEV.on) || !SHEET_ENDPOINT) return;
+  const item = {app:"wanderquest", kind:"photo", pid:S.pid, name:S.name, nationality: S.nat === "OTHER" ? S.natOther : S.nat, place:id, v:VERSION, t:Date.now(), mime:"image/jpeg", data: PH.split(",")[1]};
+  const btn = document.getElementById("btn-ph-send"); if (btn) { btn.disabled = true; btn.textContent = t2("phSending"); }
+  let ok = false;
+  try { await fetch(SHEET_ENDPOINT, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(item)}); ok = true; } catch(e){}
+  if (!ok) { const q = phQueue(); q.push(item); phSave(q); }
+  S.photos = S.photos || {}; S.photos[id] = Date.now(); save(); logEv("photo", id); PH = null;
+  if (ok) M.fb = null; else setFb("info", () => t2("phQueued")); renderModal(); JUICE.sfx("ding");
+};
 
 /* rest stop (douhua, grass cakes): a voucher the player shows to the shop; the shop holds the button for 2 s to redeem */
 let RD_TIMER = null, RD_CLOCK = null;
